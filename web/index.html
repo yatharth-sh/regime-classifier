@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results - Market Regime Classifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="title">Market Regime Classifier</span>
+    <nav>
+      <a href="index.html" class="active">Results</a>
+      <a href="train.html">Train model</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Results</h1>
+    <p class="sub" id="subtitle">Loading...</p>
+
+    <div id="empty" class="message" hidden>
+      No trained model found yet. Go to the <a href="train.html">Train model</a> page and train one first.
+    </div>
+
+    <div id="content" hidden>
+      <h2>Current prediction</h2>
+      <div class="row">
+        <div class="card">
+          <h3>Predicted regime for the next 21 trading days</h3>
+          <div class="big-regime" id="regime"></div>
+          <p class="note" id="regime-date"></p>
+          <div id="probs"></div>
+          <p class="note">Probabilities come from a calibration step inside the SVM, so now and then the highest
+            probability can differ from the predicted class.</p>
+        </div>
+        <div class="card">
+          <h3>Suggested portfolio</h3>
+          <p id="allocation"></p>
+          <div id="weights"></div>
+          <p class="note">Rule used in the backtest: the more risky the predicted regime, the less SPY we hold.</p>
+        </div>
+      </div>
+
+      <h3>Last 10 trading days</h3>
+      <div id="recent"></div>
+
+      <h2>Regime history since 2020 (test period)</h2>
+      <div class="legend">
+        <span><span class="swatch" style="background:#2e8b57"></span>Bull</span>
+        <span><span class="swatch" style="background:#e08a1e"></span>Bear</span>
+        <span><span class="swatch" style="background:#c0392b"></span>Stress</span>
+        <span>(black line = SPY price)</span>
+      </div>
+      <h3>Predicted by the model</h3>
+      <div class="chart" id="chart-pred"></div>
+      <h3>What actually happened</h3>
+      <div class="chart" id="chart-actual"></div>
+      <p class="note">The last 21 days have no actual label yet because the label looks 21 trading days into the future.</p>
+
+      <h2>How accurate is the model?</h2>
+      <p class="sub">All numbers below are on the test set (2020 onward), which the model never saw during training or tuning.</p>
+      <div class="stats" id="stats"></div>
+      <p class="note" id="accuracy-note"></p>
+
+      <h3>Confusion matrix</h3>
+      <div id="confusion"></div>
+
+      <h3>Comparison with other models</h3>
+      <div id="baselines"></div>
+
+      <details>
+        <summary>More tests: number of PCA components, label horizon, Stress cut-off</summary>
+        <h3>Number of PCA components</h3>
+        <div id="ablation"></div>
+        <div id="sensitivity"></div>
+        <p class="note">Settings are re-used from the main model without re-tuning, and labels differ between rows,
+          so look at the trend rather than exact values.</p>
+      </details>
+
+      <h2>Portfolio backtest (2020 onward, 10 bps trading cost)</h2>
+      <p>
+        <label for="defensive" style="display:inline">Defensive asset: </label>
+        <select id="defensive">
+          <option value="SHY">SHY (short-term Treasuries)</option>
+          <option value="TLT">TLT (long-term Treasuries)</option>
+        </select>
+      </p>
+      <div class="chart" id="equity"></div>
+      <p class="note">Growth of 1 unit invested at the start of 2020.</p>
+      <div id="backtest-table"></div>
+    </div>
+  </main>
+
+  <footer>Bennett University project: latent factor feature extraction and non-linear regime classification for portfolio risk</footer>
+
+  <script src="charts.js"></script>
+  <script src="results.js"></script>
+</body>
+</html>

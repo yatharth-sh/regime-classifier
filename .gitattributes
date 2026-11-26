@@ -1,0 +1,8 @@
+# Normalise line endings so Windows (CRLF) and other systems don't show false diffs
+* text=auto
+*.py text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf

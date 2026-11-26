@@ -1,0 +1,141 @@
+/* One stylesheet for both pages. */
+:root {
+  --blue: #1f3a5f;
+  --blue-light: #2c5282;
+  --bg: #f4f5f7;
+  --border: #c9ced6;
+  --text: #222;
+  --muted: #5f6b7a;
+  --bull: #2e8b57;
+  --bear: #e08a1e;
+  --stress: #c0392b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* top bar */
+header {
+  background: var(--blue);
+  color: #fff;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+header .title { font-size: 18px; font-weight: bold; padding: 14px 0; }
+header nav a {
+  color: #dbe4f0;
+  text-decoration: none;
+  padding: 16px 12px;
+  display: inline-block;
+}
+header nav a:hover { color: #fff; }
+header nav a.active { color: #fff; border-bottom: 3px solid #fff; }
+
+main { max-width: 960px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 32px 0 10px; padding-bottom: 4px; border-bottom: 2px solid var(--border); }
+h3 { font-size: 16px; margin: 18px 0 6px; }
+.sub { color: var(--muted); margin: 0 0 8px; }
+.note { color: var(--muted); font-size: 13px; margin: 6px 0; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.card h3:first-child { margin-top: 0; }
+.row { display: flex; gap: 14px; flex-wrap: wrap; }
+.row > .card { flex: 1 1 280px; }
+
+/* regime colours */
+.Bull { color: var(--bull); }
+.Bear { color: var(--bear); }
+.Stress { color: var(--stress); }
+.big-regime { font-size: 34px; font-weight: bold; margin: 2px 0; }
+
+/* probability bars */
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.bar-row .label { width: 54px; }
+.bar-row .track { flex: 1; background: #e8eaee; height: 16px; border-radius: 2px; }
+.bar-row .fill { height: 100%; border-radius: 2px; }
+.bar-row .value { width: 48px; text-align: right; }
+.fill.Bull { background: var(--bull); }
+.fill.Bear { background: var(--bear); }
+.fill.Stress { background: var(--stress); }
+
+/* stat boxes */
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.stat {
+  flex: 1 1 150px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+.stat .num { font-size: 26px; font-weight: bold; color: var(--blue); }
+.stat .name { color: var(--muted); font-size: 13px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; }
+th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { background: #e9edf3; }
+tr.highlight td { background: #e3f0e8; font-weight: bold; }
+.confusion td.cell { text-align: center; }
+
+/* charts */
+.chart svg { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--border); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 6px 0; font-size: 13px; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+
+/* forms and buttons */
+label { display: block; margin: 6px 0; cursor: pointer; }
+select, button { font-family: inherit; font-size: 15px; }
+select { padding: 5px 8px; border: 1px solid var(--border); border-radius: 3px; }
+button {
+  background: var(--blue-light);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+button:hover { background: var(--blue); }
+button:disabled { background: #9aa5b5; cursor: not-allowed; }
+a { color: var(--blue-light); }
+:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+
+/* training log */
+pre.log {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 10px 12px;
+  height: 230px;
+  overflow-y: auto;
+  font-size: 13px;
+  border-radius: 3px;
+  margin: 10px 0 0;
+}
+.status { margin-left: 12px; font-weight: bold; }
+.status.running { color: var(--bear); }
+.status.done { color: var(--bull); }
+.status.error { color: var(--stress); }
+
+.message { background: #fff8e1; border: 1px solid #e6c65c; border-radius: 4px; padding: 12px 16px; }
+details { margin: 8px 0; }
+summary { cursor: pointer; font-weight: bold; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; }

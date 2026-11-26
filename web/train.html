@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Train model - Market Regime Classifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="title">Market Regime Classifier</span>
+    <nav>
+      <a href="index.html">Results</a>
+      <a href="train.html" class="active">Train model</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Train model</h1>
+    <p class="sub">Train a new PCA + RBF SVM model. When it finishes, the Results page shows the new numbers.</p>
+
+    <h2>Current model</h2>
+    <div class="card" id="current">Loading...</div>
+
+    <h2>Train a new model</h2>
+    <div class="card">
+      <h3>Grid search size</h3>
+      <label><input type="radio" name="grid" value="full" checked> Full: 4 x 4 settings (recommended, takes longer)</label>
+      <label><input type="radio" name="grid" value="quick"> Quick: 2 x 2 settings (fast test run, weaker tuning)</label>
+      <h3>Data</h3>
+      <label><input type="checkbox" id="refresh"> Download fresh market data first (needs internet)</label>
+      <p class="note">If there is no saved data yet, it is downloaded automatically the first time.</p>
+      <p>
+        <button id="train-btn">Train model</button>
+        <span class="status" id="status"></span>
+      </p>
+      <pre class="log" id="log">Nothing running.</pre>
+      <p id="done-link" hidden>Training finished. <a href="index.html">Go to the Results page</a></p>
+    </div>
+
+    <h2>Fixed settings</h2>
+    <p class="sub">These are set in <code>src/config.py</code> and are not changed from this page.</p>
+    <div id="settings"></div>
+
+    <h2>What training does</h2>
+    <ol>
+      <li>Loads daily prices for 22 ETFs and indices (from the saved Parquet files, or downloads them).</li>
+      <li>Builds the market indicators (33 by default) using only past data, and labels each day Bull, Bear or Stress from the next 21 trading days.</li>
+      <li>Splits by time: training up to the end of 2019, testing from 2020 onward.</li>
+      <li>Scales the indicators, reduces them to a few principal components (3 by default) and fits an RBF SVM. C and gamma are chosen by time-series cross-validation.</li>
+      <li>Tests the model once on the test set and compares it with simple baseline models.</li>
+    </ol>
+  </main>
+
+  <footer>Bennett University project: latent factor feature extraction and non-linear regime classification for portfolio risk</footer>
+
+  <script src="charts.js"></script>
+  <script src="train.js"></script>
+</body>
+</html>

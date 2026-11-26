@@ -1,0 +1,17 @@
+# data + model
+yfinance
+pandas
+numpy
+pyarrow
+scikit-learn
+joblib
+
+# website
+fastapi
+uvicorn
+
+# notebooks and make_figures.py
+matplotlib
+seaborn
+plotly
+jupyter
